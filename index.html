@@ -1042,7 +1042,9 @@ main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;tra
   .ljus-bg img,.ljus-bg video{object-position:76% 30%}
   .ljus-bg::after{background:linear-gradient(0deg,var(--linen) 0%,rgba(244,239,230,.86) 55%,rgba(244,239,230,.2) 85%)}
 }
-@media (prefers-reduced-motion:reduce){.ljus-bg video{display:none}}
+@media (prefers-reduced-motion:reduce){.ljus-bg video,.ljus-paus{display:none}}
+.ljus-paus{position:relative;z-index:3;margin-top:22px;min-height:44px;padding:0 18px;border:1.5px solid var(--sage-d);border-radius:999px;background:rgba(244,239,230,.92);color:var(--ink);font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}
+.ljus-paus:hover{background:var(--linen)}
 </style>
 </head>
 <body id="top">
@@ -1076,6 +1078,7 @@ main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;tra
         <ul class="chips fade">
           <li><b>WordPress, Wix</b> eller <b>Squarespace</b></li><li><b>Fast pris</b> 4 000 kr + 1 000 kr/sida</li>
         </ul>
+        <button type="button" class="ljus-paus" id="ljus-paus" aria-pressed="false">Pausa bakgrundsfilmen</button>
       </div>
       <figure class="hero-art" aria-hidden="true">
         <div class="card c1"><div class="old"><b>VÄLKOMMEN!!</b><span></span><span style="width:70%"></span><span></span><span style="width:50%"></span></div></div>
@@ -1178,7 +1181,7 @@ main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;tra
     <div class="results-box rv">
       <div class="sec-head" style="margin-bottom:34px">
         <div><span class="kicker">Mätbara resultat</span><h2 id="h-res" style="margin-top:20px">Vi mäter före och efter</h2></div>
-        <p class="lead">Siffrorna kommer från PageSpeed och WAVE. Så här kan de se ut efter en upprustning.</p>
+        <p class="lead">Hastighet och tillgänglighetspoäng mäter vi med PageSpeed, och WAVE räknar fel i tillgängligheten. Så här kan det se ut efter en upprustning.</p>
       </div>
       <div class="dials">
         <div class="dial" style="--t:.67"><div class="ring"><svg viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50"/></svg><div class="val"><span data-count="1.6" data-dec="1">1,6</span><small>s</small></div></div><div class="k">Laddtid (LCP)</div><div class="d">Exempel: från 4,8 s</div></div>
@@ -1194,8 +1197,8 @@ main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;tra
         </div>
         <div class="m-item">
           <h3>WAVE <small>granskning av tillgänglighet</small></h3>
-          <p>Hittar det som stänger ute besökare: för svag kontrast, bilder utan beskrivning och knappar som inte går att nå med tangentbord eller skärmläsare.</p>
-          <p class="m-why"><b>För er:</b> en sajt som fungerar för alla. För offentlig sektor är det lagkrav, och sedan 2025 gäller krav även för många tjänster mot konsumenter.</p>
+          <p>Räknar fel och varningar, alltså inte poäng. Hittar det som stänger ute besökare: för svag kontrast, bilder utan beskrivning och knappar som inte går att nå med tangentbord eller skärmläsare.</p>
+          <p class="m-why"><b>För er:</b> en sajt som fungerar för alla. För offentlig sektor är det lagkrav. Sedan 28 juni 2025 gäller tillgänglighetskrav även för vissa tjänster mot konsumenter, till exempel e-handel och banktjänster (lagen om tillgänglighet till vissa produkter och tjänster). Mikroföretag undantas för tjänster.</p>
         </div>
       </div>
       <p class="disc"><span aria-hidden="true">ⓘ</span><span>Siffrorna ovan är exempel på hur mätvärdena kan se ut. Er kostnadsfria granskning visar era egna värden.</span></p>
@@ -1209,7 +1212,7 @@ main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;tra
         </ul>
         <a class="own-a" href="https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fwebbglans.se%2F&amp;form_factor=mobile" target="_blank" rel="noopener">Mät själv <span class="pil" aria-hidden="true"></span><span class="sr"> (öppnas i ny flik)</span></a>
       </div>
-      <p class="own-cta">Undrar ni vad er sajt får? Vi mäter den gratis och förklarar vad siffrorna betyder. <a href="granskning.html">Kostnadsfri granskning <span class="pil" aria-hidden="true"></span></a></p>
+      <p class="own-cta">Webbglans är en ny byrå, så vi har inga kundcase att visa ännu. Därför är granskningen gratis och utan förpliktelser. Undrar ni vad er sajt får? Vi mäter den gratis och förklarar vad siffrorna betyder. <a href="granskning.html">Kostnadsfri granskning <span class="pil" aria-hidden="true"></span></a></p>
     </div>
   </div>
 </section>
@@ -1690,7 +1693,9 @@ setTimeout(run,1400);g.addEventListener('pointerenter',run);})();
 <script>
 // Hjältens bakgrund går upp bakom den klibbiga menyn
 // Morgonljuset pausar när hjälten är utom synhåll
-(() => { const v = document.querySelector('.ljus-bg video'); if (!v) return; new IntersectionObserver(es => { if (!v.isConnected) return; es[0].isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(v); })();
+(() => { const v = document.querySelector('.ljus-bg video'); if (!v) return; const b = document.getElementById('ljus-paus'); let pausad = false;
+  new IntersectionObserver(es => { if (!v.isConnected) return; es[0].isIntersecting && !pausad ? v.play().catch(() => {}) : v.pause(); }).observe(v);
+  b && b.addEventListener('click', () => { pausad = !pausad; pausad ? v.pause() : v.play().catch(() => {}); b.setAttribute('aria-pressed', pausad); b.textContent = pausad ? 'Spela upp bakgrundsfilmen' : 'Pausa bakgrundsfilmen'; }); })();
 // Reducera rörelse: morgonljuset står still som bild och filmen laddas inte
 (() => { const v = document.querySelector('.ljus-bg video'); if (v && matchMedia('(prefers-reduced-motion: reduce)').matches){ v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } })();
 (() => { const h = document.querySelector('header.site'); const s = () => document.documentElement.style.setProperty('--navh', h.offsetHeight + 'px'); s(); addEventListener('resize', s); })();
