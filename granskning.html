@@ -85,7 +85,7 @@ p{margin:0}
 .btn:hover{transform:translateY(-3px) scale(1.03)}
 .btn:active{transform:scale(.96)}
 .btn .dot{width:26px;height:26px;border-radius:50%;background:var(--butter);color:var(--sage-d);display:grid;place-items:center;font-size:14px;transition:transform .45s var(--spring)}
-.btn:hover .dot{transform:rotate(-45deg) scale(1.1)}
+.btn:hover .dot{transform:translateX(3px)}
 .btn.soft{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
 .tag{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:var(--butter);color:#5E4D16}
 .sec{padding:clamp(80px,11vw,150px) 0}
@@ -603,8 +603,8 @@ html:not(.motion) .blob{position:fixed}
 .o-site .h{background:#4F5D7A!important}.o-site .ph{color:#555!important}
 @media (max-width:860px){
   .v2-hbtn{padding:10px 14px!important;font-size:14px!important;min-height:44px;margin-left:auto;margin-right:8px}
-  .v2-hbtn .hb-long{display:none}
-  .v2-hbtn .hb-short{display:inline}
+  .v2-hbtn .hb-long{display:inline}
+  .v2-hbtn .hb-short{display:none}
   .tag,.ba-label,.kicker,.stack-ill,.dial small,.res small,small{font-size:14px!important}
   .hero-art{overflow:visible;padding:0 10px}
   .hero-art .c3{inset:auto 4% 2% 30%}
@@ -705,7 +705,7 @@ small:not([aria-hidden="true"] small){font-size:var(--t1)!important}[aria-hidden
 .me-sig{width:min(220px,100%)!important;height:auto!important}.om-me .me-sig{width:min(260px,100%)!important}.me-sig{margin-bottom:8px!important}
 /* Hover på knappar växer jämnt från mitten, ingen lyftning */
 /* Hover: alla knappar växer exakt 4 px åt alla håll (ring i knappens egen färg), oavsett knappens storlek. Texten står still. */
-.btn:hover,.ba-b:hover{transform:none!important}
+.btn:hover,.ba-b:hover{transform:none}
 .btn{transition:box-shadow .25s ease!important}
 .btn:hover{box-shadow:0 0 0 4px var(--sage-d),0 14px 28px -14px rgba(69,91,71,.8)!important}
 .btn.soft:hover{box-shadow:inset 0 0 0 1.5px var(--paper),0 0 0 2.5px var(--paper),0 0 0 4px var(--line),0 14px 28px -16px rgba(44,48,44,.5)!important}
@@ -883,6 +883,7 @@ main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;tra
 main>section:only-of-type::after{content:"";position:absolute;z-index:-1;pointer-events:none;top:42%;right:-10%;width:min(1080px,90vw);aspect-ratio:16/9;background:url(ljus/sol.jpg) center/cover no-repeat;opacity:.72;
   -webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 100%);mask-image:radial-gradient(closest-side,#000 55%,transparent 100%)}
 @media (max-width:860px){main>section:only-of-type::after{width:130vw}}
+.v2-hbtn{transition:background .25s,color .25s,box-shadow .25s!important}.v2-hbtn:hover,.v2-hbtn:focus-visible{background:var(--butter)!important;color:var(--sage-d)!important;box-shadow:0 10px 22px -12px rgba(69,91,71,.7)!important}
 </style>
 </head>
 <body id="top">
@@ -949,7 +950,7 @@ main>section:only-of-type::after{content:"";position:absolute;z-index:-1;pointer
       <div><h2 class="foot-h">Sidor</h2><ul><li><a href="index.html#demo">Demosidor</a></li><li><a href="sa-jobbar-vi.html">Så jobbar vi</a></li><li><a href="pris.html">Pris</a></li><li><a href="om.html">Om Webbglans</a></li><li><a href="granskning.html">Kostnadsfri granskning</a></li><li><a href="integritet.html">Integritetspolicy</a></li></ul></div>
       <div><h2 class="foot-h">Kontakt</h2><ul><li>Holmsund/Umeå</li><li><a href="mailto:oliver@webbglans.se">oliver@webbglans.se</a></li></ul></div>
     </div>
-    <div class="legal"><span>© <span id="yr">2026</span> <span data-brand>Webbglans</span><span class="orgnr">Org.nr 950613-1078</span></span><span><a href="#top">Till toppen <span class="pil upp" aria-hidden="true"></span></a></span></div>
+    <div class="legal"><span>© <span id="yr">2026</span> <span data-brand>Webbglans</span><span class="orgnr">Org.nr 950613-1078</span></span><span><a href="#top">Till toppen</a></span></div>
     <div class="t-mark" aria-hidden="true">Webbglans</div>
   </div>
 </footer>
@@ -1332,5 +1333,7 @@ setTimeout(run,1400);g.addEventListener('pointerenter',run);})();
   addEventListener('scroll', kick, {passive: true}); addEventListener('resize', kick); frame();
 })();
 </script>
+<script src="spring.js" defer></script>
+<script src="nav-streck.js" defer></script>
 </body>
 </html>

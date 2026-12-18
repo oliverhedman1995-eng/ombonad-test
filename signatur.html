@@ -50,5 +50,6 @@ document.getElementById('copy').onclick=async()=>{const el=document.getElementBy
  catch(e){const r=document.createRange();r.selectNode(el);const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();}
  document.getElementById('ok').hidden=false;};
 </script>
+<script src="spring.js" defer></script>
 </body>
 </html>
