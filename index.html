@@ -1132,6 +1132,7 @@ header.site.skuggad .nav{box-shadow:0 18px 40px -16px rgba(44,48,44,.6),inset 0 
 .wheel .pan-b{padding-right:calc(var(--s) * 2 + 40px)}
 .wheel-pan h2{font-size:clamp(30px,3.6vw,46px)!important}
 .wheel.stack{padding-top:calc(var(--s) * 2.2)}.wheel.stack .wheel-track{bottom:auto;height:calc(var(--s) * 2.2)}.wheel.stack .pan-a,.wheel.stack .pan-b{padding:28px 0 0}
+@media(max-width:599px){.wheel{--s:calc((100vw - 2 * clamp(20px,4vw,40px)) / 5);padding-top:calc(var(--s) * 2.2)}.wheel .wheel-track{bottom:auto;height:calc(var(--s) * 2.2)}.wheel .pan-a,.wheel .pan-b{padding:28px 0 0}}   /* samma som .stack, men redan före skriptet körs, så ingen hopp */
 @media(max-width:760px){.wheel-tabs .wt{padding:14px 20px;font-size:16px}}
 @media(max-width:700px){.hero h1{font-size:clamp(28px,8.2vw,46px)!important}}
 
