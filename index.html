@@ -1172,9 +1172,14 @@ header.site.skuggad .nav{box-shadow:0 18px 40px -16px rgba(44,48,44,.6),inset 0 
 <section class="hero ljus" data-blob="0" aria-labelledby="h-hero">
   <div class="ljus-bg" aria-hidden="true"><img src="ljus/morgon.jpg" srcset="ljus/morgon-800.jpg 760w, ljus/morgon.jpg 1920w" sizes="100vw" width="1920" height="1072" alt="" fetchpriority="high"><video src="ljus/morgon.mp4" poster="ljus/morgon-800.jpg" autoplay muted loop playsinline preload="auto"></video></div>
   <div class="wrap">
+<style id="namnval">
+.hero .namnval{margin:0;line-height:1}
+.namnval b{display:block;font:600 clamp(30px,3.6vw,44px)/1 var(--disp);font-variation-settings:"SOFT" 100;letter-spacing:-.01em;color:var(--sage-d)}
+.namnval span{display:block;margin-top:8px;font:600 13px/1.4 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+</style>
     <div class="hero-grid">
       <div>
-        <span class="kicker fade"><span class="k-long">Upprustning av befintliga hemsidor · </span><span class="k-short">Hemsidor · </span>Holmsund/Umeå</span>
+        <p class="namnval fade"><b>Webbglans</b><span>Holmsund · Umeå</span></p>
         <h1 id="h-hero" aria-label="Vi ger er hemsida ny glans. Sen tar vi hand om den."><span aria-hidden="true"><span class="w" style="--i:0">Vi</span> <span class="w" style="--i:1">ger</span> <span class="w" style="--i:2">er</span> <span class="w" style="--i:3">hemsida</span> <span class="w" style="--i:4">ny</span> <span class="w" style="--i:5"><i class="glint">glans.<svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg><svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i></span><br><span class="w" style="--i:6">Sen</span> <span class="w" style="--i:7">tar</span> <span class="w" style="--i:8">vi</span> <span class="w" style="--i:9">hand</span> <span class="w" style="--i:10">om</span> <span class="w" style="--i:11">den.</span></span></h1>
         <p class="lead fade">Upprustning ger sajten ni har ny glans. Trygg tar hand om den därefter. Ni väljer en av delarna eller båda.</p>
         <button type="button" class="ljus-paus" id="ljus-paus" aria-pressed="false">Pausa bakgrundsfilmen</button>
