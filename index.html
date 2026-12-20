@@ -1020,7 +1020,7 @@ html,.t main{background-image:var(--korn)!important;background-size:180px 180px!
 p,li,dd{text-wrap:pretty}h2,h3,.v2-step-h{text-wrap:balance}
 :root{--navh:92px}
 @media (max-width:860px){:root{--navh:88px}}
-.t .hero.ljus{position:relative;min-height:min(760px,84svh);display:flex;align-items:flex-start;margin-top:calc(-1 * var(--navh,0px));padding-top:calc(var(--navh,0px) + clamp(36px,5vw,64px))}
+.t .hero.ljus{position:relative;min-height:100svh;display:flex;align-items:flex-start;margin-top:calc(-1 * var(--navh,0px));padding-top:calc(var(--navh,0px) + clamp(36px,5vw,64px))}
 .t .hero.ljus::before{display:none}
 .hero.ljus .wrap{width:100%}
 .hero.ljus .hero-grid{grid-template-columns:minmax(0,40rem)}
@@ -1038,7 +1038,7 @@ main>section:not(:first-of-type):nth-of-type(even)::before{right:-9%}
 main>section:not(:first-of-type):nth-of-type(odd)::before{left:-12%;top:-14%;transform:scaleX(-1) rotate(8deg)}
 @media (max-width:860px){main>section:not(:first-of-type)::before{width:130vw;top:-4%}}
 @media (max-width:860px){
-  .t .hero.ljus{min-height:0;align-items:flex-end;padding-top:calc(var(--navh,0px) + 36px)}
+  .t .hero.ljus{align-items:flex-end;padding-top:calc(var(--navh,0px) + 36px)}
   .ljus-bg img,.ljus-bg video{object-position:76% 30%}
   .ljus-bg::after{background:linear-gradient(0deg,var(--linen) 0%,rgba(244,239,230,.86) 55%,rgba(244,239,230,.2) 85%)}
 }
@@ -1182,6 +1182,7 @@ header.site.skuggad .nav{box-shadow:0 18px 40px -16px rgba(44,48,44,.6),inset 0 
         <p class="namnval fade"><b>Webbglans</b><span>Holmsund · Umeå</span></p>
         <h1 id="h-hero" aria-label="Vi ger er hemsida ny glans. Sen tar vi hand om den."><span aria-hidden="true"><span class="w" style="--i:0">Vi</span> <span class="w" style="--i:1">ger</span> <span class="w" style="--i:2">er</span> <span class="w" style="--i:3">hemsida</span> <span class="w" style="--i:4">ny</span> <span class="w" style="--i:5"><i class="glint">glans.<svg class="spark s1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg><svg class="spark s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12.9 7.6 16.4 11.1 24 12 16.4 12.9 12.9 16.4 12 24 11.1 16.4 7.6 12.9 0 12 7.6 11.1 11.1 7.6 12 0Z"/></svg></i></span><br><span class="w" style="--i:6">Sen</span> <span class="w" style="--i:7">tar</span> <span class="w" style="--i:8">vi</span> <span class="w" style="--i:9">hand</span> <span class="w" style="--i:10">om</span> <span class="w" style="--i:11">den.</span></span></h1>
         <p class="lead fade">Upprustning ger sajten ni har ny glans. Trygg tar hand om den därefter. Ni väljer en av delarna eller båda.</p>
+        <div class="hero-cta fade"><a class="btn" href="granskning.html">Kostnadsfri granskning</a><a class="btn soft" href="#sten">Se våra två tjänster</a></div>
         <button type="button" class="ljus-paus" id="ljus-paus" aria-pressed="false">Pausa bakgrundsfilmen</button>
       </div>
       <figure class="hero-art" aria-hidden="true">
@@ -1194,32 +1195,7 @@ header.site.skuggad .nav{box-shadow:0 18px 40px -16px rgba(44,48,44,.6),inset 0 
   </div>
 </section>
 
-<section class="sec d3-sten" id="sten" style="padding-top:clamp(28px,4vw,56px)" aria-labelledby="h-sten">
-  <div class="wrap">
-    <div class="wheel-tabs" role="tablist" aria-label="Våra två tjänster">
-      <button type="button" role="tab" id="tab-a" class="wt wt-a" aria-selected="true" aria-controls="pan-a">Upprustning</button>
-      <button type="button" role="tab" id="tab-b" class="wt wt-b" aria-selected="false" aria-controls="pan-b" tabindex="-1">Trygg</button>
-    </div>
-    <div class="d3-sten-grid wheel" data-s="a">
-      <div class="wheel-track" aria-hidden="true"><i class="wheel-shadow"></i><div class="wheel-stone"><img src="ljus/sten.jpg" alt="" width="640" height="640" draggable="false"></div></div>
-      <div class="wheel-pan pan-a" role="tabpanel" id="pan-a" aria-labelledby="tab-a">
-        <h2 id="h-sten">Samma hemsida. <i>Ny&nbsp;glans.</i></h2>
-        <p class="lead" style="margin-top:14px">Vi rustar upp sajten ni redan har, i den plattform ni redan använder. Ni behåller innehåll, domän och inloggning. Det som ändras är hur sajten ser ut och hur snabbt den laddar.</p>
-        <ul class="d3-lista"><li>Innehåll, domän och inloggning är kvar</li><li>Samma plattform, inget byte</li><li>Nytt utseende och snabbare laddning</li></ul>
-        <ul class="chips"><li><b>WordPress, Wix</b> eller <b>Squarespace</b></li><li><b>Fast pris</b> 3 995 kr + 995 kr/sida</li></ul>
-        <a class="btn" href="granskning.html">Boka granskningen</a>
-      </div>
-      <div class="wheel-pan pan-b" role="tabpanel" id="pan-b" aria-labelledby="tab-b" aria-hidden="true" inert>
-        <h2 id="h-trygg2">Trygg: er hemsida i <i>trygga&nbsp;händer.</i></h2>
-        <p class="lead" style="margin-top:14px">En hemsida är inte klar när den publiceras. Plugins ska uppdateras och backuper tas. Det gör vi, utan att röra er design.</p>
-        <ul class="d3-lista"><li>Uppdateringar och säkerhetsgenomgång, löpande</li><li>Backup och återställning</li><li>Ni behåller utseendet, vi tar hand om resten</li></ul>
-        <a class="btn" href="pris.html#tjanster">Se Trygg och boka genomgång</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" id="demo" data-blob="3" style="padding-top:0" aria-labelledby="h-demo">
+<section class="sec" id="demo" data-blob="3" style="padding-top:clamp(28px,4vw,56px)" aria-labelledby="h-demo">
   <div class="wrap">
     <div class="sec-head">
       <div><span class="kicker">Demosidor</span><h2 id="h-demo" style="margin-top:20px">Två demosidor för påhittade företag</h2></div>
@@ -1244,6 +1220,31 @@ header.site.skuggad .nav{box-shadow:0 18px 40px -16px rgba(44,48,44,.6),inset 0 
           <a class="btn soft" href="demo/advokat/">Öppna advokatdemon <span class="dot" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
         </div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec d3-sten" id="sten" style="padding-top:0" aria-labelledby="h-sten">
+  <div class="wrap">
+    <div class="wheel-tabs" role="tablist" aria-label="Våra två tjänster">
+      <button type="button" role="tab" id="tab-a" class="wt wt-a" aria-selected="true" aria-controls="pan-a">Upprustning</button>
+      <button type="button" role="tab" id="tab-b" class="wt wt-b" aria-selected="false" aria-controls="pan-b" tabindex="-1">Trygg</button>
+    </div>
+    <div class="d3-sten-grid wheel" data-s="a">
+      <div class="wheel-track" aria-hidden="true"><i class="wheel-shadow"></i><div class="wheel-stone"><img src="ljus/sten.jpg" alt="" width="640" height="640" draggable="false"></div></div>
+      <div class="wheel-pan pan-a" role="tabpanel" id="pan-a" aria-labelledby="tab-a">
+        <h2 id="h-sten">Samma hemsida. <i>Ny&nbsp;glans.</i></h2>
+        <p class="lead" style="margin-top:14px">Vi rustar upp sajten ni redan har, i den plattform ni redan använder. Ni behåller innehåll, domän och inloggning. Det som ändras är hur sajten ser ut och hur snabbt den laddar.</p>
+        <ul class="d3-lista"><li>Innehåll, domän och inloggning är kvar</li><li>Samma plattform, inget byte</li><li>Nytt utseende och snabbare laddning</li></ul>
+        <ul class="chips"><li><b>WordPress, Wix</b> eller <b>Squarespace</b></li><li><b>Fast pris</b> 3 995 kr + 995 kr/sida</li></ul>
+        <a class="btn" href="granskning.html">Boka granskningen</a>
+      </div>
+      <div class="wheel-pan pan-b" role="tabpanel" id="pan-b" aria-labelledby="tab-b" aria-hidden="true" inert>
+        <h2 id="h-trygg2">Trygg: er hemsida i <i>trygga&nbsp;händer.</i></h2>
+        <p class="lead" style="margin-top:14px">En hemsida är inte klar när den publiceras. Plugins ska uppdateras och backuper tas. Det gör vi, utan att röra er design.</p>
+        <ul class="d3-lista"><li>Uppdateringar och säkerhetsgenomgång, löpande</li><li>Backup och återställning</li><li>Ni behåller utseendet, vi tar hand om resten</li></ul>
+        <a class="btn" href="pris.html#tjanster">Se Trygg och boka genomgång</a>
+      </div>
     </div>
   </div>
 </section>
